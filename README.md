@@ -13,6 +13,7 @@ No background in quantum physics is needed. If you can run a Python notebook, yo
 | --- | ---------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | 1   | [first.ipynb](first.ipynb)   | Build and run your first quantum program | Build an entangled Bell state and run it on a **real IBM quantum computer** and on a simulator |
 | 2   | [second.ipynb](second.ipynb) | Quantum mechanics basics                 | Do the same circuit by hand with vectors and matrices, and check it against Qiskit             |
+| 3   | [third.ipynb](third.ipynb)   | Your first quantum experiment            | Measure the energy of two interacting spins with Sampler & Estimator, then beat it             |
 | …   | *more coming*                |                                          |                                                                                                |
 
 ## Theory in a nutshell
@@ -42,6 +43,17 @@ No background in quantum physics is needed. If you can run a Python notebook, yo
 - **Pauli X, Y, Z** do double duty: they are gates (X is a NOT) *and* the three directions you can measure along.
 - **Multi-qubit gates** are built with the tensor product (`np.kron`). In a matrix product, the first gate in the circuit is written **rightmost**.
 - **Entanglement isn't like glued coins.** Glued coins each have a definite side before you look. Entangled qubits don't; only the pair has a definite state.
+
+### Lesson 3: your first quantum experiment
+
+- **Simulating nature** was the first idea for quantum computers: qubits stand in for real quantum objects, here two **spins** (tiny magnets).
+- **Hamiltonian** = the energy formula. $H = J Z_1 Z_0 + h_x (X_1 + X_0)$: the first term wants the spins anti-aligned, the second (a sideways magnetic field) wants to flip them.
+- **Ground state** = the lowest-energy state. When the two terms compete, it's a *compromise* superposition, not one neat pattern.
+- **Expectation value** = the average result over many shots. The energy of a state is the sum of the averages of each term.
+- **Measuring X terms**: rotate with H first, then measure as usual (the basis trick from lesson 2).
+- **Sampler** answers *"which outcomes, how often?"* (a histogram). **Estimator** answers *"what's the average value?"* (one number, like the energy).
+- **Qiskit patterns**: Map → Optimize (transpile) → Execute → Post-process, the same 4 steps for every experiment.
+- **Exercise**: the lesson's Bell state has energy −1. With a tunable `ry(θ)` rotation you can reach the true minimum, −√2. Turning a dial to lower the energy is the idea behind **variational algorithms**.
 
 ## Getting started
 

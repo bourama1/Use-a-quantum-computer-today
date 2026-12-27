@@ -1,0 +1,5 @@
+# Qiskit's type hints mark some always-present values as "maybe missing"
+# (e.g. result[0].data, remove_final_measurements(inplace=False)), which floods
+# the notebooks with false alarms. Real type errors are still reported.
+[rules]
+missing-union-attribute = "ignore"

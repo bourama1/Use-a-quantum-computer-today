@@ -1,5 +1,9 @@
 # Use a quantum computer today: my notebooks
 
+<img src="using-a-quantum-computer.png" alt="IBM Quantum badge: Using a Quantum Computer (Foundational)" width="150">
+
+Course completed and exam passed: **Using a Quantum Computer**, IBM Quantum Foundational badge.
+
 My worked notebooks for IBM's free course **[Use a quantum computer today](https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today)** on IBM Quantum Learning.
 Each notebook follows one lesson. I added my own theory notes next to the code, plus exercises with hints, auto-checkers and hidden solutions.
 
@@ -14,6 +18,7 @@ No background in quantum physics is needed. If you can run a Python notebook, yo
 | 1   | [first.ipynb](first.ipynb)   | Build and run your first quantum program | Build an entangled Bell state and run it on a **real IBM quantum computer** and on a simulator |
 | 2   | [second.ipynb](second.ipynb) | Quantum mechanics basics                 | Do the same circuit by hand with vectors and matrices, and check it against Qiskit             |
 | 3   | [third.ipynb](third.ipynb)   | Your first quantum experiment            | Measure the energy of two interacting spins with Sampler & Estimator, then beat it             |
+| 4   | [fourth.ipynb](fourth.ipynb) | Quantum computing context                | Bust myths with mini-experiments, mitigate errors, run a hybrid loop, write max-cut as energy  |
 | …   | *more coming*                |                                          |                                                                                                |
 
 ## Theory in a nutshell
@@ -64,6 +69,30 @@ No background in quantum physics is needed. If you can run a Python notebook, yo
 - **Qiskit patterns**: Map → Optimize (transpile) → Execute → Post-process, the same 4 steps for every experiment.
 - **Qiskit tools**: `SparsePauliOp` writes a Hamiltonian as Pauli strings like `"XI"` (rightmost letter = qubit 0), `apply_layout` moves it onto the physical qubits the transpiler chose, and `Statevector` gives the exact state for checking answers (simulation only).
 - **Exercise**: the lesson's Bell state has energy −1. With a tunable `ry(θ)` rotation you can reach the true minimum, −√2. Turning a dial to lower the energy is the idea behind **variational algorithms**.
+
+### Lesson 4: quantum computing context
+
+- **Not a replacement, not magic**: a quantum computer is a special-purpose accelerator. For most tasks a normal computer wins.
+- **Superposition isn't speed**: measuring gives one random answer. Algorithms win by **interference**, making wrong answers cancel out.
+- **The exponential wall**: storing n qubits classically takes 2ⁿ numbers (50 qubits ≈ 18 petabytes). Nature, and a QPU, doesn't need to.
+- **More qubits ≠ better**: judge hardware by **scale** (programmable qubits), **quality** (QuOps: how many operations before errors win) and **speed** (circuits per second).
+- **Errors compound**: with error ε per gate, N gates succeed about (1−ε)ᴺ of the time. At 0.1 % error that's only ~700 gates before it's a coin flip.
+- **Error mitigation** (used today): accept errors and correct the *statistics* afterwards, e.g. calibrate how readout fails and undo it.
+- **Error correction** (the future): spread one logical qubit over many physical ones and fix errors *during* the run. The two will be combined.
+- **Hybrid systems**: the QPU only runs circuits. A classical computer compiles, schedules, post-processes and runs the optimizer.
+- **Where it should help**: Hamiltonian simulation (chemistry, materials), optimization (problems become "find the ground state"), PDEs and machine learning, from most to least near-term.
+- **Exercise**: max-cut on a ring becomes a sum of ZZ terms (the lesson 3 antiferromagnet again), and its ground state is the best cut.
+
+### Course quiz: extra bits
+
+- **Normalizing a state**: add up |amplitude|² for every term, then divide the state by the square root of that sum. For complex numbers, |a+bi|² = a²+b², so |3i|² = 9, never −9. Example: 2|00⟩+i|01⟩+6|10⟩+3i|11⟩ has a sum of 50, so the factor is 1/√50 = 1/(5√2).
+- **Ket → vector**: read the bitstring as a binary number. That number is the index of the amplitude. Three qubits give 8 entries, indices 0–7.
+- **W state** $(\lvert001\rangle+\lvert010\rangle+\lvert100\rangle)/\sqrt3$: exactly one qubit is 1. As a vector it's $\tfrac{1}{\sqrt3}(0,1,1,0,1,0,0,0)$. Compare it with the **GHZ state** $(\lvert000\rangle+\lvert111\rangle)/\sqrt2$, where all three qubits agree.
+- **Writing down measured bits**: qubit 0 goes rightmost. If q₀=1, q₁=0, q₂=1 and q₃=0, the state is |0101⟩, not |1010⟩. After a measurement it's a single basis state, with no superposition left.
+- **Coherence time**: how long a qubit keeps its quantum state before noise scrambles it (T₁ = energy loss, T₂ = phase loss). For today's transmon qubits it's about **100 µs (~10⁻⁴ s)**. A gate takes ~100 ns, so only a limited circuit depth fits inside that window.
+- **Measuring in the X basis**: apply H, then measure as usual. For the Y basis, apply S† and then H.
+- **Krylov subspace**: start from a state |ψ⟩ and keep applying the Hamiltonian (or the time evolution U = e^{−iHt}): {|ψ⟩, H|ψ⟩, H²|ψ⟩, …}. These few vectors span a small subspace, and diagonalizing H inside it is cheap. Quantum computers can produce the U-version states that classical computers can't.
+- **SQD (sample-based quantum diagonalization)**: sample bitstrings from a circuit (the ansatz), then classically diagonalize H using only those bitstrings. A good ansatz's samples must **cover every bitstring the ground state uses**. Extra bitstrings only cost a bigger matrix, but missing ones make the energy too high.
 
 ## Getting started
 
